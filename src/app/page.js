@@ -1,102 +1,99 @@
+import Link from "next/link";
 import Image from "next/image";
+import Stock3DBackground from "./components/Stock3DBackground";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+    <div className="font-sans min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-purple-50 to-pink-100 p-0 relative">
+      {/* Full immersive background */}
+      <Stock3DBackground />
+      {/* Spacer for fixed navbar */}
+      <div className="h-20 w-full" />
+      {/* Hero glassmorphic card - full width, edge-to-edge, with moderate transparency and improved font colors */}
+      <div className="relative z-10 w-full flex justify-center">
+        <div className="backdrop-blur-lg bg-white/30 border border-white/30 rounded-none shadow-2xl px-0 py-8 mt-4 w-full flex flex-col items-center relative overflow-hidden opacity-95">
+          {/* Glow effect */}
+          <div className="absolute inset-0 bg-gradient-to-tr from-pink-400/20 via-fuchsia-400/10 to-purple-400/10 blur-2xl opacity-60 pointer-events-none z-0" />
           <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
             src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
+            alt="Hero Illustration"
+            width={120}
+            height={120}
+            className="mb-2 opacity-90 drop-shadow-2xl relative z-10"
           />
-          Go to nextjs.org →
-        </a>
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-fuchsia-700 mb-4 text-center drop-shadow-lg relative z-10">
+            Invest Smarter with{" "}
+            <span className="text-pink-500">GrowMore</span>
+          </h1>
+          <p className="text-lg sm:text-xl text-purple-900/90 mb-8 text-center max-w-3xl relative z-10">
+            Discover, compare, and track the best mutual funds in India. Your
+            journey to financial growth starts here.
+          </p>
+          <Link
+            href="/mutual-funds"
+            className="bg-gradient-to-r from-fuchsia-700 to-pink-500 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:from-pink-600 hover:to-fuchsia-800 transition-colors text-lg relative z-10"
+          >
+            Browse Mutual Funds
+          </Link>
+        </div>
+      </div>
+      {/* Feature cards with glass effect */}
+      <section className="max-w-5xl w-full mx-auto grid grid-cols-1 sm:grid-cols-3 gap-8 mt-12 z-20 relative px-4">
+        {/* Card 1: Research */}
+        <div className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-pink-200/50 via-fuchsia-100/40 to-purple-100/40 border border-pink-400/30 shadow-2xl backdrop-blur-lg flex flex-col items-center p-8 transition-transform hover:scale-105 hover:shadow-pink-400/40 hover:z-20 cursor-pointer opacity-90">
+          {/* Animated color ring */}
+          <div className="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-pink-400/40 via-fuchsia-400/30 to-purple-400/30 opacity-0 group-hover:opacity-100 blur-2xl z-0 transition-all duration-500 animate-pulse" />
+          <div className="relative z-10 flex flex-col items-center">
+            <div className="bg-gradient-to-tr from-fuchsia-100/90 to-pink-100/90 p-4 rounded-full shadow-lg mb-3">
+              <Image src="/file.svg" alt="Research" width={40} height={40} />
+            </div>
+            <h2 className="font-bold text-fuchsia-700 text-lg mb-1 tracking-wide">
+              Research
+            </h2>
+            <p className="text-purple-900 text-center text-sm font-medium opacity-90">
+              Access detailed data and analytics for every fund.
+            </p>
+          </div>
+        </div>
+        {/* Card 2: Compare */}
+        <div className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-fuchsia-200/50 via-pink-100/40 to-purple-100/40 border border-fuchsia-400/30 shadow-2xl backdrop-blur-lg flex flex-col items-center p-8 transition-transform hover:scale-105 hover:shadow-fuchsia-400/40 hover:z-20 cursor-pointer opacity-90">
+          <div className="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-fuchsia-400/40 via-pink-400/30 to-purple-400/30 opacity-0 group-hover:opacity-100 blur-2xl z-0 transition-all duration-500 animate-pulse" />
+          <div className="relative z-10 flex flex-col items-center">
+            <div className="bg-gradient-to-tr from-fuchsia-100/90 to-pink-100/90 p-4 rounded-full shadow-lg mb-3">
+              <Image src="/window.svg" alt="Compare" width={40} height={40} />
+            </div>
+            <h2 className="font-bold text-fuchsia-700 text-lg mb-1 tracking-wide">
+              Compare
+            </h2>
+            <p className="text-purple-900 text-center text-sm font-medium opacity-90">
+              Easily compare funds to find the best fit for your goals.
+            </p>
+          </div>
+        </div>
+        {/* Card 3: Track */}
+        <div className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-purple-200/50 via-fuchsia-100/40 to-pink-100/40 border border-purple-400/30 shadow-2xl backdrop-blur-lg flex flex-col items-center p-8 transition-transform hover:scale-105 hover:shadow-purple-400/40 hover:z-20 cursor-pointer opacity-90">
+          <div className="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-purple-400/40 via-fuchsia-400/30 to-pink-400/30 opacity-0 group-hover:opacity-100 blur-2xl z-0 transition-all duration-500 animate-pulse" />
+          <div className="relative z-10 flex flex-col items-center">
+            <div className="bg-gradient-to-tr from-purple-100/90 to-fuchsia-100/90 p-4 rounded-full shadow-lg mb-3">
+              <Image
+                src="/vercel.svg"
+                alt="Track"
+                width={40}
+                height={40}
+                className="dark:invert"
+              />
+            </div>
+            <h2 className="font-bold text-fuchsia-700 text-lg mb-1 tracking-wide">
+              Track
+            </h2>
+            <p className="text-purple-900 text-center text-sm font-medium opacity-90">
+              Monitor your favorite funds and stay updated.
+            </p>
+          </div>
+        </div>
+      </section>
+      <footer className="mt-16 text-gray-700 text-sm text-center w-full drop-shadow-lg">
+        &copy; {new Date().getFullYear()} GrowMore. All rights reserved.
       </footer>
     </div>
   );
