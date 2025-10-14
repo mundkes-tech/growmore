@@ -44,30 +44,3 @@ async function dbConnect() {
 
 export default dbConnect;
 
-
-// import mongoose from "mongoose";
-
-// const MONGODB_URI = "mongodb+srv://mundkemohil_db_user:Mundke%4022@cluster1.i6ems7x.mongodb.net/growmore";
-
-// if (!MONGODB_URI) {
-//   throw new Error("Please define the MONGODB_URI in your environment variables");
-// }
-
-// let cached = global._mongoose;
-
-// if (!cached) {
-//   cached = global._mongoose = { conn: null, promise: null };
-// }
-
-// async function dbConnect() {
-//   if (cached.conn) return cached.conn;
-
-//   if (!cached.promise) {
-//     cached.promise = mongoose.connect(MONGODB_URI).then((mongoose) => mongoose);
-//   }
-
-//   cached.conn = await cached.promise;
-//   return cached.conn;
-// }
-
-// export default dbConnect;

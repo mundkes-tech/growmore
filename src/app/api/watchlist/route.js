@@ -6,8 +6,9 @@ import { NextResponse } from "next/server";
 
 const JWT_SECRET = process.env.JWT_SECRET || "supersecretkey";
 
+// Extract userId from request cookie
 async function getUserIdFromReq(req) {
-  const token = req.cookies.get("token")?.value;
+  const token = req.cookies.get("token")?.value; // App Router way
   if (!token) throw new Error("Not authenticated");
 
   try {
@@ -18,17 +19,28 @@ async function getUserIdFromReq(req) {
   }
 }
 
+// GET watchlist
 export async function GET(req) {
   try {
     await dbConnect();
-    const userId = await getUserIdFromReq(req);
+
+    let userId;
+    try {
+      userId = await getUserIdFromReq(req);
+    } catch {
+      // Not logged in, return empty watchlist
+      return NextResponse.json({ watchlist: [] });
+    }
+
     const items = await Watchlist.find({ userId });
     return NextResponse.json({ watchlist: items });
   } catch (err) {
+    console.error("Watchlist GET error:", err);
     return NextResponse.json({ error: err.message || "Failed to fetch watchlist" }, { status: 500 });
   }
 }
 
+// POST watchlist (toggle)
 export async function POST(req) {
   try {
     await dbConnect();
@@ -48,7 +60,7 @@ export async function POST(req) {
     const updatedList = await Watchlist.find({ userId });
     return NextResponse.json({ watchlist: updatedList });
   } catch (err) {
-    console.error(err);
+    console.error("Watchlist POST error:", err);
     return NextResponse.json({ error: "Failed to update watchlist" }, { status: 500 });
   }
 }

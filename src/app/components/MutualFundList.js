@@ -13,46 +13,47 @@ function FundTypeBadge({ type }) {
 
 export default function MutualFundList() {
   const [funds, setFunds] = useState([]);
-  const [fundDetails, setFundDetails] = useState({});
   const [watchlist, setWatchlist] = useState([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [sortOrder, setSortOrder] = useState("asc");
   const [visibleCount, setVisibleCount] = useState(12);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   const loadMore = () => setVisibleCount(v => v + 12);
 
-  // Fetch all funds
   useEffect(() => {
     setLoading(true);
-    fetch("https://api.mfapi.in/mf")
+    fetch("/api/funds")
       .then(res => res.json())
-      .then(data => setFunds(data))
-      .catch(() => setError("Failed to fetch data"))
+      .then(data => {
+        console.log("Fetched funds:", data); // check structure
+        setFunds(Array.isArray(data.funds) ? data.funds : []);
+      })
+      .catch(() => setError("Failed to fetch funds"))
       .finally(() => setLoading(false));
   }, []);
 
-  // Fetch fund details for visible funds
-  useEffect(() => {
-    const visible = funds
-      .filter(fund => fund.schemeName.toLowerCase().includes(search.toLowerCase()))
-      .sort((a, b) =>
-        sortOrder === "asc" ? a.schemeName.localeCompare(b.schemeName) : b.schemeName.localeCompare(a.schemeName)
-      )
-      .slice(0, visibleCount);
 
-    visible.forEach(fund => {
-      if (!fundDetails[fund.schemeCode]) {
-        fetch(`https://api.mfapi.in/mf/${fund.schemeCode}`)
-          .then(res => res.json())
-          .then(data => setFundDetails(prev => ({ ...prev, [fund.schemeCode]: data })));
+
+  // Check if user is logged in
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const res = await fetch("/api/check-login");
+        setIsLoggedIn(res.ok);
+      } catch {
+        setIsLoggedIn(false);
       }
-    });
-  }, [funds, search, sortOrder, visibleCount, fundDetails]);
+    };
+    checkAuth();
+  }, []);
 
-  // Fetch user's watchlist from backend
+  // Fetch user's watchlist if logged in
   useEffect(() => {
+    if (!isLoggedIn) return;
+
     const fetchWatchlist = async () => {
       try {
         const res = await fetch("/api/watchlist");
@@ -63,10 +64,12 @@ export default function MutualFundList() {
       }
     };
     fetchWatchlist();
-  }, []);
+  }, [isLoggedIn]);
 
   // Toggle watchlist item
   const toggleWatchlist = async (fund) => {
+    if (!isLoggedIn) return;
+
     try {
       const payload = {
         schemeCode: fund.schemeCode,
@@ -93,11 +96,16 @@ export default function MutualFundList() {
     }
   };
 
-  const filteredFunds = funds
-    .filter(fund => fund.schemeName.toLowerCase().includes(search.toLowerCase()))
-    .sort((a, b) =>
-      sortOrder === "asc" ? a.schemeName.localeCompare(b.schemeName) : b.schemeName.localeCompare(a.schemeName)
-    );
+  const filteredFunds = Array.isArray(funds)
+    ? funds
+        .filter(fund => fund.schemeName.toLowerCase().includes(search.toLowerCase()))
+        .sort((a, b) =>
+          sortOrder === "asc"
+            ? a.schemeName.localeCompare(b.schemeName)
+            : b.schemeName.localeCompare(a.schemeName)
+        )
+    : [];
+
 
   const visibleFunds = filteredFunds.slice(0, visibleCount);
 
@@ -130,9 +138,8 @@ export default function MutualFundList() {
         <>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
             {visibleFunds.map(fund => {
-              const details = fundDetails[fund.schemeCode];
-              const meta = details?.meta;
-              const nav = details?.data?.[0];
+              const meta = fund.meta;
+              const nav = fund.data?.[0];
               const isInWatchlist = watchlist.some(f => f.schemeCode === fund.schemeCode);
 
               return (
@@ -163,7 +170,10 @@ export default function MutualFundList() {
 
                     <button
                       onClick={() => toggleWatchlist({ schemeCode: fund.schemeCode, schemeName: fund.schemeName, meta, nav })}
-                      className={`p-2 rounded-full text-white ${isInWatchlist ? "bg-red-600" : "bg-cyan-600"}`}
+                      className={`p-2 rounded-full text-white ${
+                        isInWatchlist ? "bg-red-600" : "bg-cyan-600"
+                      } ${!isLoggedIn ? "opacity-50 cursor-not-allowed" : ""}`}
+                      title={!isLoggedIn ? "Login to add to watchlist" : ""}
                     >
                       {isInWatchlist ? "★" : "☆"}
                     </button>
