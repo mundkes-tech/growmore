@@ -3,7 +3,7 @@
 > Discover, compare, and invest in India's best mutual funds. A comprehensive fintech platform designed to simplify investment decisions for modern Indian investors.
 
 ![Version](https://img.shields.io/badge/version-0.1.0-blue)
-![Next.js](https://img.shields.io/badge/Next.js-15.5.4-black)
+![Next.js](https://img.shields.io/badge/Next.js-15.1.3-black)
 ![React](https://img.shields.io/badge/React-19.1.0-61dafb)
 ![MongoDB](https://img.shields.io/badge/MongoDB-8.19.1-green)
 ![License](https://img.shields.io/badge/license-MIT-brightgreen)
@@ -131,7 +131,7 @@ npm start
 
 | Category | Technology |
 |----------|-----------|
-| **Frontend** | React 19, Next.js 15.5, Tailwind CSS |
+| **Frontend** | React 19, Next.js 15.1.3, Tailwind CSS |
 | **Charts & Data Viz** | Recharts, Chart.js, React-ChartJS-2 |
 | **Backend** | Next.js API Routes, Node.js |
 | **Database** | MongoDB, Mongoose ODM |
