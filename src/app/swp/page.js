@@ -44,9 +44,9 @@ export default function SwpCalculator() {
   ];
 
   return (
-    <main className="w-full min-h-screen bg-gradient-to-br from-white via-emerald-50 to-blue-50 flex flex-col lg:flex-row justify-center items-start animate-fadein">
+    <main className="w-full min-h-screen bg-gradient-to-br from-white via-emerald-50 to-blue-50 flex justify-center items-start animate-fadein px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
       {/* Main SWP content */}
-      <div className="w-full max-w-2xl mt-32 mb-12 px-2 sm:px-6 md:px-10 py-10 rounded-3xl backdrop-blur-2xl bg-white/80 border border-emerald-100 shadow-2xl relative overflow-visible animate-fadein">
+      <div className="w-full max-w-2xl mt-24 sm:mt-28 lg:mt-32 mb-12 rounded-2xl sm:rounded-3xl backdrop-blur-2xl bg-white/80 border border-emerald-100 shadow-2xl relative overflow-visible animate-fadein py-8 sm:py-10">
         <div className="absolute -inset-x-4 -top-8 h-32 bg-gradient-to-r from-emerald-200/30 via-blue-100/20 to-emerald-100/30 blur-2xl opacity-70 pointer-events-none z-0 rounded-3xl animate-fadein" />
         <h1 className="text-3xl sm:text-4xl font-extrabold text-emerald-900 mb-4 text-center drop-shadow-lg relative z-10 animate-fadein">
           SWP Calculator

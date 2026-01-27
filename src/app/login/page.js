@@ -1,26 +1,45 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation"; // ✅ import useRouter
+import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-  const router = useRouter(); // ✅ initialize router
+  const [errors, setErrors] = useState({});
+  const router = useRouter();
+
+  const validateForm = () => {
+    const newErrors = {};
+    
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!form.email) {
+      newErrors.email = "Email is required";
+    } else if (!emailRegex.test(form.email)) {
+      newErrors.email = "Please enter a valid email address";
+    }
+    
+    // Password validation
+    if (!form.password) {
+      newErrors.password = "Password is required";
+    } else if (form.password.length < 6) {
+      newErrors.password = "Password must be at least 6 characters";
+    }
+    
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
     setSuccess("");
+    setErrors({});
 
-    if (!form.email.includes("@")) {
-      setError("Please enter a valid email");
+    if (!validateForm()) {
       return;
-    }
-    if (!form.password) {
-    setError("Please enter your password");
-    return;
     }
 
     try {
@@ -36,7 +55,6 @@ export default function LoginPage() {
         localStorage.setItem("token", data.token || "dummy-token");
         setForm({ email: "", password: "" });
 
-        // ✅ Redirect to dashboard after 1 second
         setTimeout(() => {
           router.push("/");
         }, 1000);
@@ -49,48 +67,66 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-gray-900 text-white p-4">
+    <div className="flex justify-center items-center min-h-screen bg-gradient-to-br from-purple-50 to-pink-100 p-4 sm:p-6">
       <form
         onSubmit={handleSubmit}
-        className="bg-gray-800 p-12 rounded-3xl shadow-2xl w-full max-w-lg space-y-6"
+        className="bg-white/80 backdrop-blur-lg p-6 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl shadow-2xl w-full max-w-sm sm:max-w-md border border-fuchsia-100 space-y-5 sm:space-y-6 mt-20"
       >
-        <h1 className="text-3xl font-bold text-cyan-400 text-center mb-6">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-600 to-pink-600 text-center mb-6">
           Login
         </h1>
 
-        <input
-          type="email"
-          placeholder="Email"
-          value={form.email}
-          onChange={(e) => setForm({ ...form, email: e.target.value })}
-          className="w-full p-3 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-cyan-500 text-lg"
-          required
-        />
+        <div>
+          <label className="block text-xs sm:text-sm font-semibold text-gray-700 mb-2">Email</label>
+          <input
+            type="email"
+            placeholder="Enter your email"
+            value={form.email}
+            onChange={(e) => {
+              setForm({ ...form, email: e.target.value });
+              setErrors({ ...errors, email: "" });
+            }}
+            className={`w-full px-4 py-2.5 sm:py-3 rounded-lg bg-gray-50 border-2 ${
+              errors.email ? "border-red-500" : "border-gray-200"
+            } focus:outline-none focus:ring-2 focus:ring-fuchsia-500 focus:border-transparent text-sm sm:text-base transition`}
+            required
+          />
+          {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
+        </div>
 
-        <input
-          type="password"
-          placeholder="Password"
-          value={form.password}
-          onChange={(e) => setForm({ ...form, password: e.target.value })}
-          className="w-full p-3 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-cyan-500 text-lg"
-          required
-        />
+        <div>
+          <label className="block text-xs sm:text-sm font-semibold text-gray-700 mb-2">Password</label>
+          <input
+            type="password"
+            placeholder="Enter your password"
+            value={form.password}
+            onChange={(e) => {
+              setForm({ ...form, password: e.target.value });
+              setErrors({ ...errors, password: "" });
+            }}
+            className={`w-full px-4 py-2.5 sm:py-3 rounded-lg bg-gray-50 border-2 ${
+              errors.password ? "border-red-500" : "border-gray-200"
+            } focus:outline-none focus:ring-2 focus:ring-fuchsia-500 focus:border-transparent text-sm sm:text-base transition`}
+            required
+          />
+          {errors.password && <p className="text-red-500 text-xs mt-1">{errors.password}</p>}
+        </div>
 
-        {error && <p className="text-red-500 text-sm">{error}</p>}
-        {success && <p className="text-green-500 text-sm">{success}</p>}
+        {error && <p className="text-red-500 text-xs sm:text-sm font-semibold bg-red-50 p-3 rounded-lg">{error}</p>}
+        {success && <p className="text-green-600 text-xs sm:text-sm font-semibold bg-green-50 p-3 rounded-lg">{success}</p>}
 
         <button
           type="submit"
-          className="w-full py-3 bg-cyan-600 hover:bg-cyan-700 rounded-lg font-semibold text-lg transition"
+          className="w-full py-3 bg-gradient-to-r from-fuchsia-600 to-pink-500 hover:from-fuchsia-700 hover:to-pink-600 text-white font-semibold text-sm sm:text-base rounded-lg transition-all duration-200 transform hover:scale-105"
         >
           Login
         </button>
 
-        <div className="flex justify-between mt-4 text-sm text-gray-400">
-          <Link href="/register" className="text-cyan-400 hover:underline">
-            Register here
+        <div className="flex flex-col sm:flex-row justify-between gap-3 sm:gap-0 text-xs sm:text-sm text-gray-600 pt-4">
+          <Link href="/register" className="text-fuchsia-600 font-semibold hover:text-pink-600 transition">
+            Create account
           </Link>
-          <Link href="/forgot-password" className="text-cyan-400 hover:underline">
+          <Link href="/forgot-password" className="text-fuchsia-600 font-semibold hover:text-pink-600 transition">
             Forgot Password?
           </Link>
         </div>

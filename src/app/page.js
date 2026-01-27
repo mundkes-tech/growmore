@@ -9,9 +9,9 @@ export default function Home() {
       <Stock3DBackground />
       {/* Spacer for fixed navbar */}
       <div className="h-20 w-full" />
-      {/* Hero glassmorphic card - full width, edge-to-edge, with moderate transparency and improved font colors */}
-      <div className="relative z-10 w-full flex justify-center">
-        <div className="backdrop-blur-lg bg-white/30 border border-white/30 rounded-none shadow-2xl px-0 py-8 mt-4 w-full flex flex-col items-center relative overflow-hidden opacity-95">
+      {/* Hero glassmorphic card */}
+      <div className="relative z-10 w-full flex justify-center px-4 sm:px-6 lg:px-10">
+        <div className="backdrop-blur-lg bg-white/40 border border-white/40 rounded-3xl shadow-2xl px-4 sm:px-10 py-10 sm:py-12 lg:py-14 mt-4 w-full max-w-6xl flex flex-col items-center relative overflow-hidden opacity-95">
           {/* Glow effect */}
           <div className="absolute inset-0 bg-gradient-to-tr from-pink-400/20 via-fuchsia-400/10 to-purple-400/10 blur-2xl opacity-60 pointer-events-none z-0" />
           <Image
@@ -19,26 +19,26 @@ export default function Home() {
             alt="Hero Illustration"
             width={120}
             height={120}
-            className="mb-2 opacity-90 drop-shadow-2xl relative z-10"
+            className="mb-4 opacity-90 drop-shadow-2xl relative z-10"
           />
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-fuchsia-700 mb-4 text-center drop-shadow-lg relative z-10">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-fuchsia-700 mb-4 text-center drop-shadow-lg relative z-10 leading-tight">
             Invest Smarter with{" "}
             <span className="text-pink-500">GrowMore</span>
           </h1>
-          <p className="text-lg sm:text-xl text-purple-900/90 mb-8 text-center max-w-3xl relative z-10">
+          <p className="text-base sm:text-lg lg:text-xl text-purple-900/90 mb-8 text-center max-w-3xl relative z-10">
             Discover, compare, and track the best mutual funds in India. Your
             journey to financial growth starts here.
           </p>
           <Link
             href="/mutual-funds"
-            className="bg-gradient-to-r from-fuchsia-700 to-pink-500 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:from-pink-600 hover:to-fuchsia-800 transition-colors text-lg relative z-10"
+            className="bg-gradient-to-r from-fuchsia-700 to-pink-500 text-white font-bold py-3 px-6 sm:px-8 rounded-full shadow-lg hover:from-pink-600 hover:to-fuchsia-800 transition-colors text-base sm:text-lg relative z-10"
           >
             Browse Mutual Funds
           </Link>
         </div>
       </div>
       {/* Feature cards with glass effect */}
-      <section className="max-w-5xl w-full mx-auto grid grid-cols-1 sm:grid-cols-3 gap-8 mt-12 z-20 relative px-4">
+      <section className="max-w-6xl w-full mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mt-12 z-20 relative px-4 sm:px-6 lg:px-10">
         {/* Card 1: Research */}
         <div className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-pink-200/50 via-fuchsia-100/40 to-purple-100/40 border border-pink-400/30 shadow-2xl backdrop-blur-lg flex flex-col items-center p-8 transition-transform hover:scale-105 hover:shadow-pink-400/40 hover:z-20 cursor-pointer opacity-90">
           {/* Animated color ring */}
