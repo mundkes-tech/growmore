@@ -1,9 +1,9 @@
 import jwt from "jsonwebtoken";
 import { NextResponse } from "next/server";
 
-const JWT_SECRET = process.env.JWT_SECRET || "default_dev_key_change_in_env";
+const JWT_SECRET = process.env.JWT_SECRET || process.env.NEXT_PUBLIC_JWT_SECRET || "dev_fallback_jwt";
 if (!process.env.JWT_SECRET && process.env.NODE_ENV === "production") {
-  throw new Error("JWT_SECRET environment variable is not set");
+  console.warn("[WARN] JWT_SECRET is not set; using dev fallback. Set JWT_SECRET in production env.");
 }
 
 export async function GET(req) {

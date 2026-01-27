@@ -3,7 +3,7 @@
 > Discover, compare, and invest in India's best mutual funds. A comprehensive fintech platform designed to simplify investment decisions for modern Indian investors.
 
 ![Version](https://img.shields.io/badge/version-0.1.0-blue)
-![Next.js](https://img.shields.io/badge/Next.js-15.1.3-black)
+![Next.js](https://img.shields.io/badge/Next.js-15.5.9-black)
 ![React](https://img.shields.io/badge/React-19.1.0-61dafb)
 ![MongoDB](https://img.shields.io/badge/MongoDB-8.19.1-green)
 ![License](https://img.shields.io/badge/license-MIT-brightgreen)
@@ -51,7 +51,10 @@
    ```env
    MONGODB_URI=your_mongodb_connection_string
    JWT_SECRET=your_secure_jwt_secret
+   CRON_SECRET=your_cron_secret
    NEXT_PUBLIC_API_URL=http://localhost:3000
+   NEXT_PUBLIC_SITE_URL=https://your-production-domain.com
+   DB_NAME=growmore
    ```
 
 4. **Run the development server**
@@ -78,12 +81,12 @@ npm start
 - Smooth gradient UI with modern animations
 
 ### 📚 Mutual Fund Browser
-- Browse 2000+ Indian mutual funds
+- Browse 8000+ Indian mutual funds
 - Real-time fund data from MFAPI
+- Server-side pagination (50 per page) for fast loads
 - Filter by fund type (Equity, Debt, Hybrid, etc.)
 - Search functionality with autocomplete
 - Detailed fund performance pages
-- Load more pagination
 
 ### 🔄 Fund Comparison Tool
 - Compare up to 4 mutual funds simultaneously
@@ -121,9 +124,9 @@ npm start
 
 ### ⭐ Watchlist Management
 - Save favorite mutual funds
-- Track fund performance
-- Personalized portfolio dashboard
-- Add/remove funds instantly
+- Dedicated /watchlist page with search & sort
+- Bulk clear, per-item remove, and action to fund details
+- Add/remove funds with toasts and optimistic updates
 
 ---
 
@@ -162,6 +165,7 @@ growmore/
 │   │   ├── sip-calculator/         # SIP calculator
 │   │   ├── goal-calculator/        # Goal planner
 │   │   ├── swp/                    # SWP calculator
+│   │   ├── watchlist/              # Dedicated watchlist page
 │   │   ├── login/                  # Login page
 │   │   ├── register/               # Registration
 │   │   ├── forgot-password/        # Password recovery
@@ -200,8 +204,7 @@ growmore/
 
 ### Watchlist
 - `GET /api/watchlist` – Get user's saved funds
-- `POST /api/watchlist` – Add fund to watchlist
-- `DELETE /api/watchlist/[fundId]` – Remove from watchlist
+- `POST /api/watchlist` – Toggle add/remove fund in watchlist
 
 ### Account
 - `GET /api/account` – Get user profile details
@@ -223,6 +226,13 @@ GrowMore uses a modern **Glassmorphic Design** approach with:
 - Interactive investment calculators with live charts
 - Responsive fund comparison dashboard
 - Smooth user authentication flows
+
+### SEO & Performance
+- App Router metadata for OpenGraph & Twitter
+- XML sitemap & robots.txt generated at build
+- JSON-LD ready base layout
+- Pagination to reduce initial payload and memory
+- Image and font optimization via Next.js
 
 ---
 
