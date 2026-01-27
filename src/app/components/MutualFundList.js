@@ -175,7 +175,7 @@ export default function MutualFundList() {
       {/* Fund Cards Grid */}
       {!loading && !error && filteredFunds.length > 0 && (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-8">
             {filteredFunds.map((fund, idx) => {
               const meta = fund.meta;
               const nav = fund.data?.[0];
@@ -184,13 +184,13 @@ export default function MutualFundList() {
               return (
                 <div
                   key={fund.schemeCode}
-                  className="group bg-gradient-to-br from-white via-fuchsia-50/50 to-pink-50/50 rounded-2xl shadow-lg border-2 border-fuchsia-100/60 hover:border-fuchsia-300 p-6 flex flex-col gap-3 transition-all duration-300 hover:shadow-2xl hover:scale-105 animate-fade-in"
+                  className="group bg-gradient-to-br from-white via-fuchsia-50/50 to-pink-50/50 rounded-xl sm:rounded-2xl shadow-lg border-2 border-fuchsia-100/60 hover:border-fuchsia-300 p-4 sm:p-6 flex flex-col gap-3 transition-all duration-300 hover:shadow-2xl sm:hover:scale-105 animate-fade-in"
                   style={{ animationDelay: `${idx * 50}ms` }}
                 >
                   {/* Title and Watchlist */}
                   <div className="flex items-start justify-between mb-2">
                     <div className="flex-1">
-                      <h2 className="text-gray-800 font-bold text-lg group-hover:text-fuchsia-600 transition-colors line-clamp-2">{fund.schemeName}</h2>
+                      <h2 className="text-gray-800 font-bold text-base sm:text-lg group-hover:text-fuchsia-600 transition-colors line-clamp-2">{fund.schemeName}</h2>
                     </div>
                     <button
                       onClick={() => toggleWatchlist(fund)}
@@ -244,11 +244,11 @@ export default function MutualFundList() {
           </div>
 
           {/* Pagination Controls */}
-          <div className="flex justify-center items-center gap-4 mt-10 mb-8">
+          <div className="flex justify-center items-center gap-2 sm:gap-4 mt-10 mb-8">
             <button
               onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
               disabled={currentPage === 1}
-              className="px-6 py-3 bg-gradient-to-r from-fuchsia-600 to-pink-500 disabled:from-gray-300 disabled:to-gray-400 disabled:cursor-not-allowed text-white font-semibold rounded-lg shadow-lg transform hover:scale-105 transition-all"
+              className="px-3 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-fuchsia-600 to-pink-500 disabled:from-gray-300 disabled:to-gray-400 disabled:cursor-not-allowed text-white font-semibold rounded-lg shadow-lg transform hover:scale-105 transition-all text-sm sm:text-base"
             >
               ← Previous
             </button>
@@ -270,7 +270,7 @@ export default function MutualFundList() {
                   <button
                     key={pageNum}
                     onClick={() => setCurrentPage(pageNum)}
-                    className={`px-4 py-2 rounded-lg font-semibold transition-all ${
+                    className={`px-2 sm:px-4 py-1 sm:py-2 rounded-lg font-semibold transition-all text-sm sm:text-base ${
                       currentPage === pageNum
                         ? "bg-gradient-to-r from-fuchsia-600 to-pink-500 text-white shadow-lg scale-110"
                         : "bg-gray-200 hover:bg-gray-300 text-gray-700"
@@ -285,7 +285,7 @@ export default function MutualFundList() {
             <button
               onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
-              className="px-6 py-3 bg-gradient-to-r from-fuchsia-600 to-pink-500 disabled:from-gray-300 disabled:to-gray-400 disabled:cursor-not-allowed text-white font-semibold rounded-lg shadow-lg transform hover:scale-105 transition-all"
+              className="px-3 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-fuchsia-600 to-pink-500 disabled:from-gray-300 disabled:to-gray-400 disabled:cursor-not-allowed text-white font-semibold rounded-lg shadow-lg transform hover:scale-105 transition-all text-sm sm:text-base"
             >
               Next →
             </button>

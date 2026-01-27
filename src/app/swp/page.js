@@ -44,32 +44,32 @@ export default function SwpCalculator() {
   ];
 
   return (
-    <main className="w-full min-h-screen bg-gradient-to-br from-white via-emerald-50 to-blue-50 flex justify-center items-start animate-fadein px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
+    <main className="w-full min-h-screen bg-gradient-to-br from-white via-emerald-50 to-blue-50 flex flex-col lg:flex-row justify-center items-start lg:items-center gap-6 animate-fadein px-3 sm:px-6 py-4 sm:py-6">
       {/* Main SWP content */}
-      <div className="w-full max-w-2xl mt-24 sm:mt-28 lg:mt-32 mb-12 rounded-2xl sm:rounded-3xl backdrop-blur-2xl bg-white/80 border border-emerald-100 shadow-2xl relative overflow-visible animate-fadein py-8 sm:py-10">
+      <div className="w-full max-w-3xl mt-24 sm:mt-28 mb-12 px-4 sm:px-8 py-8 sm:py-10 rounded-2xl sm:rounded-3xl backdrop-blur-2xl bg-white/80 border border-emerald-100 shadow-2xl relative overflow-visible animate-fadein">
         <div className="absolute -inset-x-4 -top-8 h-32 bg-gradient-to-r from-emerald-200/30 via-blue-100/20 to-emerald-100/30 blur-2xl opacity-70 pointer-events-none z-0 rounded-3xl animate-fadein" />
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-emerald-900 mb-4 text-center drop-shadow-lg relative z-10 animate-fadein">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-emerald-900 mb-3 sm:mb-4 text-center drop-shadow-lg relative z-10 animate-fadein">
           SWP Calculator
         </h1>
-        <p className="mb-8 text-gray-700 text-base text-center relative z-10 animate-fadein">
+        <p className="mb-6 sm:mb-8 text-gray-700 text-sm sm:text-base text-center relative z-10 animate-fadein">
           The SWP (Systematic Withdrawal Plan) Calculator helps you estimate how much you can withdraw monthly from a lumpsum investment in mutual funds, while your remaining balance continues to earn returns.
         </p>
         {/* Summary Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 animate-fadein">
-          <div className="bg-emerald-50/80 border border-emerald-200 rounded-2xl shadow p-4 flex flex-col items-center animate-pop">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6 sm:mb-8 animate-fadein">
+          <div className="bg-emerald-50/80 border border-emerald-200 rounded-xl sm:rounded-2xl shadow p-3 sm:p-4 flex flex-col items-center animate-pop">
             <span className="text-xs font-semibold text-emerald-700 mb-1">Total Withdrawn</span>
-            <span className="text-xl font-bold text-emerald-900">₹{totalWithdrawn.toLocaleString()}</span>
+            <span className="text-lg sm:text-xl font-bold text-emerald-900">₹{totalWithdrawn.toLocaleString()}</span>
           </div>
-          <div className="bg-blue-50/80 border border-blue-200 rounded-2xl shadow p-4 flex flex-col items-center animate-pop">
+          <div className="bg-blue-50/80 border border-blue-200 rounded-xl sm:rounded-2xl shadow p-3 sm:p-4 flex flex-col items-center animate-pop">
             <span className="text-xs font-semibold text-blue-700 mb-1">Balance Left</span>
-            <span className="text-xl font-bold text-blue-900">₹{balance.toLocaleString()}</span>
+            <span className="text-lg sm:text-xl font-bold text-blue-900">₹{balance.toLocaleString()}</span>
           </div>
-          <div className="bg-cyan-50/80 border border-cyan-200 rounded-2xl shadow p-4 flex flex-col items-center animate-pop">
+          <div className="bg-cyan-50/80 border border-cyan-200 rounded-xl sm:rounded-2xl shadow p-3 sm:p-4 flex flex-col items-center animate-pop">
             <span className="text-xs font-semibold text-cyan-700 mb-1">Total Gains</span>
-            <span className="text-xl font-bold text-cyan-900">₹{totalGains.toLocaleString()}</span>
+            <span className="text-lg sm:text-xl font-bold text-cyan-900">₹{totalGains.toLocaleString()}</span>
           </div>
         </div>
-        <form className="grid grid-cols-1 gap-4 mb-8 bg-white/70 rounded-2xl shadow p-6 relative z-10 animate-fadein">
+        <form className="grid grid-cols-1 gap-3 sm:gap-4 mb-6 sm:mb-8 bg-white/70 rounded-xl sm:rounded-2xl shadow p-4 sm:p-6 relative z-10 animate-fadein">
           <label className="flex flex-col gap-1">
             Lumpsum Investment (₹)
             <input
@@ -112,9 +112,9 @@ export default function SwpCalculator() {
           </label>
         </form>
         {/* SWP Growth Chart */}
-        <div className="mb-10 bg-white/70 rounded-2xl shadow p-6 animate-fadein">
-          <h2 className="text-lg font-bold text-emerald-900 mb-4">SWP Balance Over Time</h2>
-          <ResponsiveContainer width="100%" height={220}>
+        <div className="mb-6 sm:mb-10 bg-white/70 rounded-xl sm:rounded-2xl shadow p-4 sm:p-6 animate-fadein">
+          <h2 className="text-base sm:text-lg font-bold text-emerald-900 mb-3 sm:mb-4">SWP Balance Over Time</h2>
+          <ResponsiveContainer width="100%" height={200}>
             <AreaChart data={growthData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id="colorBalance" x1="0" y1="0" x2="0" y2="1">
@@ -157,8 +157,8 @@ export default function SwpCalculator() {
         </div>
       </div>
       {/* SIP vs SWP Difference Card - wider, more info, not stretched height */}
-      <div className="w-full max-w-2xl mt-32 mb-12 ml-0 lg:ml-8 px-6 py-10 rounded-3xl backdrop-blur-2xl bg-gradient-to-br from-cyan-50 via-emerald-50 to-blue-50 border border-cyan-100 shadow-2xl relative overflow-visible animate-fadein flex flex-col items-center">
-        <h2 className="text-2xl font-extrabold text-cyan-900 mb-6 text-center">SIP vs SWP: Key Differences</h2>
+      <div className="w-full max-w-3xl mb-12 px-4 sm:px-6 py-6 sm:py-10 rounded-2xl sm:rounded-3xl backdrop-blur-2xl bg-gradient-to-br from-cyan-50 via-emerald-50 to-blue-50 border border-cyan-100 shadow-2xl relative overflow-visible animate-fadein flex flex-col items-center">
+        <h2 className="text-xl sm:text-2xl font-extrabold text-cyan-900 mb-4 sm:mb-6 text-center">SIP vs SWP: Key Differences</h2>
         <div className="w-full flex flex-col gap-6">
           <div className="bg-cyan-100/60 rounded-xl p-4 shadow flex flex-col gap-1">
             <span className="font-bold text-cyan-800">SIP (Systematic Investment Plan)</span>

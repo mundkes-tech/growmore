@@ -106,11 +106,11 @@ export default function WatchlistPage() {
     );
 
   return (
-    <main className="w-full min-h-screen bg-gradient-to-br from-white via-purple-50 to-pink-50 pt-32 pb-12 px-4 sm:px-8 md:px-12 lg:px-20">
+    <main className="w-full min-h-screen bg-gradient-to-br from-white via-purple-50 to-pink-50 pt-24 sm:pt-28 pb-12 px-3 sm:px-6 md:px-8 lg:px-12">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="mb-8 animate-fade-in">
-          <h1 className="text-4xl sm:text-5xl font-extrabold bg-gradient-to-r from-fuchsia-600 to-pink-500 bg-clip-text text-transparent mb-3">
+        <div className="mb-6 sm:mb-8 animate-fade-in">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold bg-gradient-to-r from-fuchsia-600 to-pink-500 bg-clip-text text-transparent mb-2 sm:mb-3">
             My Watchlist
           </h1>
           <p className="text-gray-600 text-lg">Track your favorite mutual funds in one place</p>
@@ -173,17 +173,17 @@ export default function WatchlistPage() {
             <div className="mb-6 text-gray-600 font-semibold">
               Showing {filteredWatchlist.length} of {watchlist.length} funds
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               {filteredWatchlist.map((fund, idx) => (
                 <div
                   key={fund.schemeCode}
-                  className="group bg-gradient-to-br from-white via-fuchsia-50/50 to-pink-50/50 rounded-2xl shadow-lg border-2 border-fuchsia-100/60 hover:border-fuchsia-300 p-6 flex flex-col gap-3 transition-all duration-300 hover:shadow-2xl hover:scale-105 animate-fade-in"
+                  className="group bg-gradient-to-br from-white via-fuchsia-50/50 to-pink-50/50 rounded-xl sm:rounded-2xl shadow-lg border-2 border-fuchsia-100/60 hover:border-fuchsia-300 p-4 sm:p-6 flex flex-col gap-3 transition-all duration-300 hover:shadow-2xl sm:hover:scale-105 animate-fade-in"
                   style={{ animationDelay: `${idx * 50}ms` }}
                 >
                   {/* Title and Remove */}
                   <div className="flex items-start justify-between mb-2">
                     <div className="flex-1">
-                      <h2 className="text-gray-800 font-bold text-lg group-hover:text-fuchsia-600 transition-colors line-clamp-2">
+                      <h2 className="text-gray-800 font-bold text-base sm:text-lg group-hover:text-fuchsia-600 transition-colors line-clamp-2">
                         {fund.schemeName}
                       </h2>
                       <p className="text-xs text-gray-500 mt-1">Code: {fund.schemeCode}</p>

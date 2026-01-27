@@ -32,33 +32,33 @@ export default function SipCalculator() {
   const [showFAQ, setShowFAQ] = useState(false);
 
   return (
-    <main className="w-full min-h-screen bg-gradient-to-br from-white via-blue-50 to-emerald-50 flex justify-center items-start animate-fadein">
+    <main className="w-full min-h-screen bg-gradient-to-br from-white via-blue-50 to-emerald-50 flex justify-center items-start animate-fadein px-3 sm:px-6">
       {/* Glassmorphic card container */}
-      <div className="w-full max-w-2xl mt-32 mb-12 px-2 sm:px-6 md:px-10 py-10 rounded-3xl backdrop-blur-2xl bg-white/80 border border-cyan-100 shadow-2xl relative overflow-visible animate-fadein">
+      <div className="w-full max-w-3xl mt-24 sm:mt-28 mb-12 px-4 sm:px-8 py-8 sm:py-10 rounded-2xl sm:rounded-3xl backdrop-blur-2xl bg-white/80 border border-cyan-100 shadow-2xl relative overflow-visible animate-fadein">
         {/* Glow effect */}
         <div className="absolute -inset-x-4 -top-8 h-32 bg-gradient-to-r from-cyan-200/30 via-blue-100/20 to-emerald-100/30 blur-2xl opacity-70 pointer-events-none z-0 rounded-3xl animate-fadein" />
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-cyan-900 mb-4 text-center drop-shadow-lg relative z-10 animate-fadein">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-cyan-900 mb-3 sm:mb-4 text-center drop-shadow-lg relative z-10 animate-fadein">
           SIP Calculator
         </h1>
-        <p className="mb-8 text-gray-700 text-base text-center relative z-10 animate-fadein">
+        <p className="mb-6 sm:mb-8 text-gray-700 text-sm sm:text-base text-center relative z-10 animate-fadein">
           The SIP (Systematic Investment Plan) Calculator helps you estimate the future value of your monthly investments in mutual funds. Enter your monthly SIP amount, investment duration, and expected annual return rate to see your total invested amount, estimated gains, and maturity value.
         </p>
         {/* Summary Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 animate-fadein">
-          <div className="bg-cyan-50/80 border border-cyan-200 rounded-2xl shadow p-4 flex flex-col items-center animate-pop">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6 sm:mb-8 animate-fadein">
+          <div className="bg-cyan-50/80 border border-cyan-200 rounded-xl sm:rounded-2xl shadow p-3 sm:p-4 flex flex-col items-center animate-pop">
             <span className="text-xs font-semibold text-cyan-700 mb-1">Invested</span>
-            <span className="text-xl font-bold text-cyan-900">₹{invested.toLocaleString()}</span>
+            <span className="text-lg sm:text-xl font-bold text-cyan-900">₹{invested.toLocaleString()}</span>
           </div>
-          <div className="bg-emerald-50/80 border border-emerald-200 rounded-2xl shadow p-4 flex flex-col items-center animate-pop">
+          <div className="bg-emerald-50/80 border border-emerald-200 rounded-xl sm:rounded-2xl shadow p-3 sm:p-4 flex flex-col items-center animate-pop">
             <span className="text-xs font-semibold text-emerald-700 mb-1">Gains</span>
-            <span className="text-xl font-bold text-emerald-900">₹{gains.toLocaleString()}</span>
+            <span className="text-lg sm:text-xl font-bold text-emerald-900">₹{gains.toLocaleString()}</span>
           </div>
-          <div className="bg-blue-50/80 border border-blue-200 rounded-2xl shadow p-4 flex flex-col items-center animate-pop">
+          <div className="bg-blue-50/80 border border-blue-200 rounded-xl sm:rounded-2xl shadow p-3 sm:p-4 flex flex-col items-center animate-pop">
             <span className="text-xs font-semibold text-blue-700 mb-1">Maturity</span>
-            <span className="text-xl font-bold text-blue-900">₹{maturity.toLocaleString()}</span>
+            <span className="text-lg sm:text-xl font-bold text-blue-900">₹{maturity.toLocaleString()}</span>
           </div>
         </div>
-        <form className="grid grid-cols-1 gap-4 mb-8 bg-white/70 rounded-2xl shadow p-6 relative z-10 animate-fadein">
+        <form className="grid grid-cols-1 gap-3 sm:gap-4 mb-6 sm:mb-8 bg-white/70 rounded-xl sm:rounded-2xl shadow p-4 sm:p-6 relative z-10 animate-fadein">
           <label className="flex flex-col gap-1 text-cyan-900 font-semibold">
             SIP Amount (₹/month)
             <input
@@ -91,9 +91,9 @@ export default function SipCalculator() {
           </label>
         </form>
         {/* SIP Growth Chart */}
-        <div className="mb-10 bg-white/70 rounded-2xl shadow p-6 animate-fadein">
-          <h2 className="text-lg font-bold text-cyan-900 mb-4">SIP Growth Over Time</h2>
-          <ResponsiveContainer width="100%" height={260}>
+        <div className="mb-6 sm:mb-10 bg-white/70 rounded-xl sm:rounded-2xl shadow p-4 sm:p-6 animate-fadein">
+          <h2 className="text-base sm:text-lg font-bold text-cyan-900 mb-3 sm:mb-4">SIP Growth Over Time</h2>
+          <ResponsiveContainer width="100%" height={240}>
             <AreaChart data={growthData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
