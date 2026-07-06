@@ -5,8 +5,17 @@ import {
 } from "recharts";
 import { AreaChart, Area, XAxis, YAxis, Tooltip } from "recharts";
 import { swpGrowthData } from "./swpGrowthData";
+import { formatCurrency } from "@/lib/format";
 
 const COLORS = ["#16a34a", "#a7f3d0"];
+
+// Helper to format chart Y axis ticks compactly
+const formatChartYAxis = (v) => {
+  if (v >= 10000000) return `₹${(v / 10000000).toFixed(v >= 100000000 ? 0 : 1)} Cr`;
+  if (v >= 100000) return `₹${(v / 100000).toFixed(1)} L`;
+  if (v >= 1000) return `₹${(v / 1000).toFixed(0)}k`;
+  return `₹${v}`;
+};
 
 export default function SwpCalculator() {
   const [lumpsum, setLumpsum] = useState(100000);
@@ -56,17 +65,47 @@ export default function SwpCalculator() {
         </p>
         {/* Summary Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6 sm:mb-8 animate-fadein">
-          <div className="bg-emerald-50/80 border border-emerald-200 rounded-xl sm:rounded-2xl shadow p-3 sm:p-4 flex flex-col items-center animate-pop">
+          <div 
+            className="bg-emerald-50/80 border border-emerald-200 rounded-xl sm:rounded-2xl shadow p-3 sm:p-4 flex flex-col items-center animate-pop min-w-0"
+            title={formatCurrency(totalWithdrawn, true)}
+          >
             <span className="text-xs font-semibold text-emerald-700 mb-1">Total Withdrawn</span>
-            <span className="text-lg sm:text-xl font-bold text-emerald-900">₹{totalWithdrawn.toLocaleString()}</span>
+            <span className="text-base sm:text-lg md:text-xl font-bold text-emerald-900 break-all text-center w-full">
+              {formatCurrency(totalWithdrawn)}
+            </span>
+            {totalWithdrawn >= 100000 && (
+              <span className="text-[10px] text-emerald-600 mt-1 break-all text-center w-full">
+                ({formatCurrency(totalWithdrawn, true)})
+              </span>
+            )}
           </div>
-          <div className="bg-blue-50/80 border border-blue-200 rounded-xl sm:rounded-2xl shadow p-3 sm:p-4 flex flex-col items-center animate-pop">
+          <div 
+            className="bg-blue-50/80 border border-blue-200 rounded-xl sm:rounded-2xl shadow p-3 sm:p-4 flex flex-col items-center animate-pop min-w-0"
+            title={formatCurrency(balance, true)}
+          >
             <span className="text-xs font-semibold text-blue-700 mb-1">Balance Left</span>
-            <span className="text-lg sm:text-xl font-bold text-blue-900">₹{balance.toLocaleString()}</span>
+            <span className="text-base sm:text-lg md:text-xl font-bold text-blue-900 break-all text-center w-full">
+              {formatCurrency(balance)}
+            </span>
+            {balance >= 100000 && (
+              <span className="text-[10px] text-blue-600 mt-1 break-all text-center w-full">
+                ({formatCurrency(balance, true)})
+              </span>
+            )}
           </div>
-          <div className="bg-cyan-50/80 border border-cyan-200 rounded-xl sm:rounded-2xl shadow p-3 sm:p-4 flex flex-col items-center animate-pop">
+          <div 
+            className="bg-cyan-50/80 border border-cyan-200 rounded-xl sm:rounded-2xl shadow p-3 sm:p-4 flex flex-col items-center animate-pop min-w-0"
+            title={formatCurrency(totalGains, true)}
+          >
             <span className="text-xs font-semibold text-cyan-700 mb-1">Total Gains</span>
-            <span className="text-lg sm:text-xl font-bold text-cyan-900">₹{totalGains.toLocaleString()}</span>
+            <span className="text-base sm:text-lg md:text-xl font-bold text-cyan-900 break-all text-center w-full">
+              {formatCurrency(totalGains)}
+            </span>
+            {totalGains >= 100000 && (
+              <span className="text-[10px] text-cyan-600 mt-1 break-all text-center w-full">
+                ({formatCurrency(totalGains, true)})
+              </span>
+            )}
           </div>
         </div>
         <form className="grid grid-cols-1 gap-3 sm:gap-4 mb-6 sm:mb-8 bg-white/70 rounded-xl sm:rounded-2xl shadow p-4 sm:p-6 relative z-10 animate-fadein">
@@ -127,8 +166,8 @@ export default function SwpCalculator() {
                 </linearGradient>
               </defs>
               <XAxis dataKey="year" tick={{ fill: '#047857', fontWeight: 600 }} />
-              <YAxis tick={{ fill: '#047857', fontWeight: 600 }} tickFormatter={v => `₹${(v/1000).toFixed(0)}k`} />
-              <Tooltip formatter={v => `₹${v.toLocaleString()}`}/>
+              <YAxis tick={{ fill: '#047857', fontWeight: 600 }} tickFormatter={formatChartYAxis} />
+              <Tooltip formatter={v => formatCurrency(v, true)}/>
               <Area type="monotone" dataKey="Balance" stroke="#10b981" fillOpacity={1} fill="url(#colorBalance)" />
               <Area type="monotone" dataKey="Withdrawn" stroke="#818cf8" fillOpacity={1} fill="url(#colorWithdrawn)" />
             </AreaChart>

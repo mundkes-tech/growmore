@@ -3,6 +3,16 @@
 import React, { useState } from "react";
 import dynamic from "next/dynamic";
 import { goalGrowthData } from "./goalGrowthData";
+import { formatCurrency } from "@/lib/format";
+
+// Helper to format chart Y axis ticks compactly
+const formatChartYAxis = (v) => {
+  if (v >= 10000000) return `₹${(v / 10000000).toFixed(v >= 100000000 ? 0 : 1)} Cr`;
+  if (v >= 100000) return `₹${(v / 100000).toFixed(1)} L`;
+  if (v >= 1000) return `₹${(v / 1000).toFixed(0)}k`;
+  return `₹${v}`;
+};
+
 
 const AreaChart = dynamic(() => import("recharts").then(mod => mod.AreaChart), { ssr: false });
 const Area = dynamic(() => import("recharts").then(mod => mod.Area), { ssr: false });
@@ -108,20 +118,40 @@ export default function GoalCalculator() {
 
       <div className="flex flex-col lg:flex-row gap-6 sm:gap-8 mt-6 sm:mt-10 w-full max-w-5xl justify-center items-stretch animate-fadein-up px-3 sm:px-0">
         {/* Summary Cards */}
-        <div className="flex-1 flex flex-col gap-4 sm:gap-6">
-          <div className="bg-white/80 rounded-xl sm:rounded-2xl shadow-lg p-4 sm:p-6 text-center border border-purple-100 animate-pop-in">
+        <div className="flex-1 flex flex-col gap-4 sm:gap-6 min-w-0">
+          <div 
+            className="bg-white/80 rounded-xl sm:rounded-2xl shadow-lg p-4 sm:p-6 text-center border border-purple-100 animate-pop-in min-w-0"
+            title={sip ? formatCurrency(sip, true) : "-"}
+          >
             <div className="text-base sm:text-lg font-semibold text-gray-700">Monthly SIP Needed</div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-purple-700 mt-2">₹{sip ? sip.toLocaleString(undefined, { maximumFractionDigits: 0 }) : "-"}</div>
+            <div className="text-2xl sm:text-3xl font-extrabold text-purple-700 mt-2 break-all w-full px-1">
+              {sip ? formatCurrency(sip) : "-"}
+            </div>
+            {sip >= 100000 && (
+              <div className="text-[10px] text-gray-500 mt-1 break-all w-full">
+                ({formatCurrency(sip, true)})
+              </div>
+            )}
             <div className="text-xs text-gray-500 mt-1">Invest this amount every month to reach your goal</div>
           </div>
-          <div className="bg-white/80 rounded-xl sm:rounded-2xl shadow-lg p-4 sm:p-6 text-center border border-blue-100 animate-pop-in delay-100">
+          <div 
+            className="bg-white/80 rounded-xl sm:rounded-2xl shadow-lg p-4 sm:p-6 text-center border border-blue-100 animate-pop-in delay-100 min-w-0"
+            title={lumpsum ? formatCurrency(lumpsum, true) : "-"}
+          >
             <div className="text-base sm:text-lg font-semibold text-gray-700">Lumpsum Needed</div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-blue-700 mt-2">₹{lumpsum ? lumpsum.toLocaleString(undefined, { maximumFractionDigits: 0 }) : "-"}</div>
+            <div className="text-2xl sm:text-3xl font-extrabold text-blue-700 mt-2 break-all w-full px-1">
+              {lumpsum ? formatCurrency(lumpsum) : "-"}
+            </div>
+            {lumpsum >= 100000 && (
+              <div className="text-[10px] text-gray-500 mt-1 break-all w-full">
+                ({formatCurrency(lumpsum, true)})
+              </div>
+            )}
             <div className="text-xs text-gray-500 mt-1">Invest this amount one-time to reach your goal</div>
           </div>
         </div>
         {/* Chart Card */}
-        <div className="flex-1 bg-white/70 rounded-xl sm:rounded-2xl shadow-lg p-4 sm:p-6 border border-blue-100 flex flex-col items-center animate-pop-in delay-200">
+        <div className="flex-1 bg-white/70 rounded-xl sm:rounded-2xl shadow-lg p-4 sm:p-6 border border-blue-100 flex flex-col items-center animate-pop-in delay-200 min-w-0">
           <div className="text-sm sm:text-base font-semibold text-gray-700 mb-2">SIP vs Lumpsum Growth</div>
           <div className="w-full h-48 sm:h-56">
             {typeof window !== "undefined" && data.length > 0 && (
@@ -138,8 +168,8 @@ export default function GoalCalculator() {
                     </linearGradient>
                   </defs>
                   <XAxis dataKey="year" tick={{ fontSize: 12 }} />
-                  <YAxis tickFormatter={v => `₹${(v/1000).toFixed(0)}k`} tick={{ fontSize: 12 }} />
-                  <Tooltip formatter={v => `₹${Number(v).toLocaleString(undefined, { maximumFractionDigits: 0 })}`}/>
+                  <YAxis tickFormatter={formatChartYAxis} tick={{ fontSize: 12 }} />
+                  <Tooltip formatter={v => formatCurrency(v, true)}/>
                   <Area type="monotone" dataKey="SIP" stroke="#a78bfa" fill="url(#sipColor)" strokeWidth={3} dot={false} />
                   <Area type="monotone" dataKey="Lumpsum" stroke="#38bdf8" fill="url(#lumpColor)" strokeWidth={3} dot={false} />
                 </AreaChart>

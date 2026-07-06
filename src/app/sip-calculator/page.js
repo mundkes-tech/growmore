@@ -4,8 +4,17 @@ import {
   PieChart, Pie, Cell, Legend, ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip
 } from "recharts";
 import { sipGrowthData } from "./sipGrowthData";
+import { formatCurrency } from "@/lib/format";
 
 const COLORS = ["#3454D1", "#8fa8f8"];
+
+// Helper to format chart Y axis ticks compactly
+const formatChartYAxis = (v) => {
+  if (v >= 10000000) return `₹${(v / 10000000).toFixed(v >= 100000000 ? 0 : 1)} Cr`;
+  if (v >= 100000) return `₹${(v / 100000).toFixed(1)} L`;
+  if (v >= 1000) return `₹${(v / 1000).toFixed(0)}k`;
+  return `₹${v}`;
+};
 
 export default function SipCalculator() {
   const [sip, setSIP] = useState(0);
@@ -45,17 +54,47 @@ export default function SipCalculator() {
         </p>
         {/* Summary Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6 sm:mb-8 animate-fadein">
-          <div className="bg-cyan-50/80 border border-cyan-200 rounded-xl sm:rounded-2xl shadow p-3 sm:p-4 flex flex-col items-center animate-pop">
+          <div 
+            className="bg-cyan-50/80 border border-cyan-200 rounded-xl sm:rounded-2xl shadow p-3 sm:p-4 flex flex-col items-center animate-pop min-w-0"
+            title={formatCurrency(invested, true)}
+          >
             <span className="text-xs font-semibold text-cyan-700 mb-1">Invested</span>
-            <span className="text-lg sm:text-xl font-bold text-cyan-900">₹{invested.toLocaleString()}</span>
+            <span className="text-base sm:text-lg md:text-xl font-bold text-cyan-900 break-all text-center w-full">
+              {formatCurrency(invested)}
+            </span>
+            {invested >= 100000 && (
+              <span className="text-[10px] text-cyan-600 mt-1 break-all text-center w-full">
+                ({formatCurrency(invested, true)})
+              </span>
+            )}
           </div>
-          <div className="bg-emerald-50/80 border border-emerald-200 rounded-xl sm:rounded-2xl shadow p-3 sm:p-4 flex flex-col items-center animate-pop">
+          <div 
+            className="bg-emerald-50/80 border border-emerald-200 rounded-xl sm:rounded-2xl shadow p-3 sm:p-4 flex flex-col items-center animate-pop min-w-0"
+            title={formatCurrency(gains, true)}
+          >
             <span className="text-xs font-semibold text-emerald-700 mb-1">Gains</span>
-            <span className="text-lg sm:text-xl font-bold text-emerald-900">₹{gains.toLocaleString()}</span>
+            <span className="text-base sm:text-lg md:text-xl font-bold text-emerald-900 break-all text-center w-full">
+              {formatCurrency(gains)}
+            </span>
+            {gains >= 100000 && (
+              <span className="text-[10px] text-emerald-600 mt-1 break-all text-center w-full">
+                ({formatCurrency(gains, true)})
+              </span>
+            )}
           </div>
-          <div className="bg-blue-50/80 border border-blue-200 rounded-xl sm:rounded-2xl shadow p-3 sm:p-4 flex flex-col items-center animate-pop">
+          <div 
+            className="bg-blue-50/80 border border-blue-200 rounded-xl sm:rounded-2xl shadow p-3 sm:p-4 flex flex-col items-center animate-pop min-w-0"
+            title={formatCurrency(maturity, true)}
+          >
             <span className="text-xs font-semibold text-blue-700 mb-1">Maturity</span>
-            <span className="text-lg sm:text-xl font-bold text-blue-900">₹{maturity.toLocaleString()}</span>
+            <span className="text-base sm:text-lg md:text-xl font-bold text-blue-900 break-all text-center w-full">
+              {formatCurrency(maturity)}
+            </span>
+            {maturity >= 100000 && (
+              <span className="text-[10px] text-blue-600 mt-1 break-all text-center w-full">
+                ({formatCurrency(maturity, true)})
+              </span>
+            )}
           </div>
         </div>
         <form className="grid grid-cols-1 gap-3 sm:gap-4 mb-6 sm:mb-8 bg-white/70 rounded-xl sm:rounded-2xl shadow p-4 sm:p-6 relative z-10 animate-fadein">
@@ -106,9 +145,9 @@ export default function SipCalculator() {
                 </linearGradient>
               </defs>
               <XAxis dataKey="year" tick={{ fill: '#0e7490', fontWeight: 600 }} />
-              <YAxis yAxisId="left" tick={{ fill: '#0e7490', fontWeight: 600 }} tickFormatter={v => `₹${(v/1000).toFixed(0)}k`} />
+              <YAxis yAxisId="left" tick={{ fill: '#0e7490', fontWeight: 600 }} tickFormatter={formatChartYAxis} />
               <YAxis yAxisId="right" orientation="right" tick={{ fill: '#059669', fontWeight: 600 }} tickFormatter={v => `${v.toFixed(0)}%`} domain={[0, 'auto']} />
-              <Tooltip formatter={(v, n) => n === 'Return' ? `${v.toFixed(2)}%` : `₹${v.toLocaleString()}`}/>
+              <Tooltip formatter={(v, n) => n === 'Return' ? `${v.toFixed(2)}%` : formatCurrency(v, true)}/>
               <Area type="monotone" dataKey="Value" stroke="#0ea5e9" fillOpacity={1} fill="url(#colorValue)" yAxisId="left" />
               <Area type="monotone" dataKey="Invested" stroke="#818cf8" fillOpacity={1} fill="url(#colorInvested)" yAxisId="left" />
               <Area type="monotone" dataKey="Return" stroke="#059669" fill="none" yAxisId="right" dot={{ r: 3 }} activeDot={{ r: 5 }} />

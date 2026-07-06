@@ -2,6 +2,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
+import { formatCurrency as formatCurrencyUtil } from "@/lib/format";
+
 import {
   ResponsiveContainer,
   LineChart,
@@ -19,10 +21,11 @@ function Badge({ children, color = "bg-emerald-50 text-emerald-700" }) {
   );
 }
 
-function formatCurrency(x) {
+function formatCurrency(x, forceFull = false) {
   if (x === null || x === undefined || Number.isNaN(x)) return "-";
-  return `₹${Number(x).toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
+  return formatCurrencyUtil(x, forceFull);
 }
+
 
 export default function MutualFundDetails() {
   const { fundId } = useParams();
@@ -284,17 +287,17 @@ export default function MutualFundDetails() {
                     <input type="number" value={stepUpPercent} onChange={(e)=>setStepUpPercent(Number(e.target.value))} className="w-full rounded px-3 py-2 border" />
                   </div>
                   <div className="pt-2 border-t flex flex-col gap-2">
-                    <div className="flex justify-between text-sm">
-                      <div>Invested</div>
-                      <div>{formatCurrency(sipAmount * sipYears * 12)}</div>
+                    <div className="flex justify-between text-sm items-center gap-2" title={formatCurrency(sipAmount * sipYears * 12, true)}>
+                      <div className="text-gray-600">Invested</div>
+                      <div className="font-semibold text-gray-900 break-all text-right">{formatCurrency(sipAmount * sipYears * 12)}</div>
                     </div>
-                    <div className="flex justify-between text-sm">
-                      <div>Future value (no step-up)</div>
-                      <div>{formatCurrency(sipResult.fv)}</div>
+                    <div className="flex justify-between text-sm items-center gap-2" title={formatCurrency(sipResult.fv, true)}>
+                      <div className="text-gray-600">Future value (no step-up)</div>
+                      <div className="font-semibold text-gray-900 break-all text-right">{formatCurrency(sipResult.fv)}</div>
                     </div>
-                    <div className="flex justify-between text-sm">
-                      <div>Future value (with step-up {stepUpPercent}%)</div>
-                      <div>{formatCurrency(stepupSipResult.fv)}</div>
+                    <div className="flex justify-between text-sm items-center gap-2" title={formatCurrency(stepupSipResult.fv, true)}>
+                      <div className="text-gray-600">Future value (with step-up {stepUpPercent}%)</div>
+                      <div className="font-semibold text-gray-900 break-all text-right">{formatCurrency(stepupSipResult.fv)}</div>
                     </div>
                   </div>
                 </div>
@@ -315,9 +318,9 @@ export default function MutualFundDetails() {
                     <input type="number" value={lumpsumYears} onChange={(e)=>setLumpsumYears(Number(e.target.value))} className="w-full rounded px-3 py-2 border" />
                   </div>
                   <div className="pt-2 border-t flex flex-col gap-2">
-                    <div className="flex justify-between text-sm">
-                      <div>Future value</div>
-                      <div>{formatCurrency(lumpsumResult.fv)}</div>
+                    <div className="flex justify-between text-sm items-center gap-2" title={formatCurrency(lumpsumResult.fv, true)}>
+                      <div className="text-gray-600">Future value</div>
+                      <div className="font-semibold text-gray-900 break-all text-right">{formatCurrency(lumpsumResult.fv)}</div>
                     </div>
                     <div className="text-xs text-gray-500">(Assumes returns = derived annualized rate from selected NAV history)</div>
                   </div>
@@ -341,13 +344,13 @@ export default function MutualFundDetails() {
                     <input type="number" value={stepUpPercent} onChange={(e)=>setStepUpPercent(Number(e.target.value))} className="w-full rounded px-3 py-2 border" />
                   </div>
                   <div className="pt-2 border-t flex flex-col gap-2">
-                    <div className="flex justify-between text-sm">
-                      <div>Corpus needed (no step-up)</div>
-                      <div>{formatCurrency(swpRequiredCorpus.corpus)}</div>
+                    <div className="flex justify-between text-sm items-center gap-2" title={formatCurrency(swpRequiredCorpus.corpus, true)}>
+                      <div className="text-gray-600">Corpus needed (no step-up)</div>
+                      <div className="font-semibold text-gray-900 break-all text-right">{formatCurrency(swpRequiredCorpus.corpus)}</div>
                     </div>
-                    <div className="flex justify-between text-sm">
-                      <div>Corpus needed (with {stepUpPercent}% step-up)</div>
-                      <div>{formatCurrency(stepupSwpRequiredCorpus.corpus)}</div>
+                    <div className="flex justify-between text-sm items-center gap-2" title={formatCurrency(stepupSwpRequiredCorpus.corpus, true)}>
+                      <div className="text-gray-600 font-medium">Corpus needed (with {stepUpPercent}% step-up)</div>
+                      <div className="font-semibold text-gray-900 break-all text-right">{formatCurrency(stepupSwpRequiredCorpus.corpus)}</div>
                     </div>
                     <div className="text-xs text-gray-500">(Back-of-envelope using derived returns; simulated monthly)</div>
                   </div>
