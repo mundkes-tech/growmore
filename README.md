@@ -14,11 +14,15 @@ GrowMore is a Next.js mutual fund platform for browsing, comparing, and tracking
 
 - Mutual fund list with pagination (`/mutual-funds`)
 - Fund comparison (`/compare-funds`)
-- SIP, SWP, and goal calculators
+- SIP, SWP, and goal calculators with interactive charts
+- Fund detail page with NAV history chart, derived returns, and built-in SIP/SWP/lumpsum calculators
+- Indian numbering format (Lakh, Crore) across all calculators and charts
 - User register/login/logout flow
 - Account page with watchlist data
 - Watchlist add/remove via API toggle endpoint
 - Cron-style fund sync route using mfapi.in
+- Sitemap at `/sitemap.xml` for SEO
+- Responsive design with Tailwind CSS breakpoints
 
 ## Getting Started
 
@@ -85,6 +89,7 @@ src/
       watchlist/
     components/
     mutual-funds/
+      [fundId]/
     compare-funds/
     sip-calculator/
     swp/
@@ -95,7 +100,10 @@ src/
     forgot-password/
     reset-password/
     watchlist/
-  lib/mongodb.js
+    sitemap.js
+  lib/
+    format.js       # Centralized Indian numbering (Lakh/Crore)
+    mongodb.js
   models/
 ```
 

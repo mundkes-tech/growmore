@@ -1,5 +1,10 @@
 import MutualFundList from "../components/MutualFundList";
 
+export const metadata = {
+  title: "Mutual Funds | GrowMore",
+  description: "Browse, search, and discover India's best mutual funds. Research fund performance, NAV, categories, and more.",
+};
+
 export default function MutualFundsPage() {
   return (
     <main className="w-full min-h-screen bg-gradient-to-br from-white via-blue-50 to-emerald-50 p-0 flex justify-center items-start">

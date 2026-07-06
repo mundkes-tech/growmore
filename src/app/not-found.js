@@ -1,5 +1,11 @@
 import Link from "next/link";
 
+export const metadata = {
+  title: "404 - Page Not Found | GrowMore",
+  description: "The page you're looking for does not exist or has been moved.",
+  robots: { index: false },
+};
+
 export default function NotFound() {
   return (
     <main className="w-full min-h-screen bg-gradient-to-br from-white via-purple-50 to-pink-50 flex items-center justify-center p-4">

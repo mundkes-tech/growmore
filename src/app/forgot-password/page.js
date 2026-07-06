@@ -39,20 +39,23 @@ export default function ForgotPasswordPage() {
     <div className="flex justify-center items-center min-h-screen bg-gray-900 text-white p-4">
       <form
         onSubmit={handleSubmit}
-        className="bg-gray-800 p-12 rounded-3xl shadow-2xl w-full max-w-lg space-y-6"
+        className="bg-gray-800 p-6 sm:p-12 rounded-3xl shadow-2xl w-full max-w-lg space-y-6"
       >
-        <h1 className="text-3xl font-bold text-cyan-400 text-center mb-6">
+        <h1 className="text-2xl sm:text-3xl font-bold text-cyan-400 text-center mb-6">
           Forgot Password
         </h1>
 
-        <input
-          type="email"
-          placeholder="Enter your email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="w-full p-3 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-cyan-500 text-lg"
-          required
-        />
+        <div>
+          <label className="block text-sm font-semibold text-gray-300 mb-2">Email</label>
+          <input
+            type="email"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full p-3 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-cyan-500 text-lg"
+            required
+          />
+        </div>
 
         {error && <p className="text-red-500 text-sm">{error}</p>}
         {success && <p className="text-green-500 text-sm">{success}</p>}

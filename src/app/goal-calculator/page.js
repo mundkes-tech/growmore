@@ -1,18 +1,8 @@
-
 "use client";
-import React, { useState } from "react";
+import React, { useState, useCallback } from "react";
 import dynamic from "next/dynamic";
 import { goalGrowthData } from "./goalGrowthData";
-import { formatCurrency } from "@/lib/format";
-
-// Helper to format chart Y axis ticks compactly
-const formatChartYAxis = (v) => {
-  if (v >= 10000000) return `₹${(v / 10000000).toFixed(v >= 100000000 ? 0 : 1)} Cr`;
-  if (v >= 100000) return `₹${(v / 100000).toFixed(1)} L`;
-  if (v >= 1000) return `₹${(v / 1000).toFixed(0)}k`;
-  return `₹${v}`;
-};
-
+import { formatCurrency, formatAxis, formatTooltip } from "@/lib/format";
 
 const AreaChart = dynamic(() => import("recharts").then(mod => mod.AreaChart), { ssr: false });
 const Area = dynamic(() => import("recharts").then(mod => mod.Area), { ssr: false });
@@ -41,7 +31,7 @@ const faqs = [
 ];
 
 export default function GoalCalculator() {
-  const [goal, setGoal] = useState(1000000);
+  const [goal, setGoal] = useState(5000000);
   const [years, setYears] = useState(10);
   const [rate, setRate] = useState(12);
   const [sip, setSIP] = useState(0);
@@ -49,7 +39,7 @@ export default function GoalCalculator() {
   const [data, setData] = useState([]);
   const [showFaq, setShowFaq] = useState(false);
 
-  const calculate = (e) => {
+  const calculate = useCallback((e) => {
     if (e && e.preventDefault) e.preventDefault();
     const months = years * 12;
     const monthlyRate = rate / 12 / 100;
@@ -58,12 +48,11 @@ export default function GoalCalculator() {
     setSIP(sip);
     setLumpsum(lumpsum);
     setData(goalGrowthData(goal, years, rate));
-  };
+  }, [goal, years, rate]);
 
   React.useEffect(() => {
     calculate();
-    // eslint-disable-next-line
-  }, []);
+  }, [calculate]);
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-blue-100/60 to-purple-100/60 py-8 px-3 sm:px-6 animate-fadein">
@@ -72,7 +61,8 @@ export default function GoalCalculator() {
         className="bg-white/60 backdrop-blur-lg rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-8 w-full max-w-3xl mx-auto border border-white/30 mt-20"
         style={{ boxShadow: "0 8px 32px 0 rgba(31, 38, 135, 0.18)" }}
       >
-        <h2 className="text-2xl sm:text-3xl font-extrabold mb-4 sm:mb-6 text-center text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-blue-600 tracking-tight drop-shadow-lg">Goal-Based Investment Calculator</h2>
+        <h1 className="text-2xl sm:text-3xl font-extrabold mb-4 sm:mb-6 text-center text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-blue-600 tracking-tight drop-shadow-lg">Goal-Based Investment Calculator</h1>
+        <p className="text-gray-600 text-sm sm:text-base text-center mb-6 max-w-2xl mx-auto">Plan your financial goals by calculating the SIP or lumpsum amount needed to reach your target corpus within your desired time horizon.</p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-4 sm:mb-6">
           <div>
             <label className="block mb-1 font-medium text-gray-700 text-sm sm:text-base">Goal Amount (₹)</label>
@@ -80,7 +70,7 @@ export default function GoalCalculator() {
               type="number"
               className="w-full p-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400 bg-white/80 text-sm sm:text-base"
               value={goal}
-              onChange={(e) => setGoal(Number(e.target.value))}
+              onChange={(e) => setGoal(Math.max(1, parseInt(e.target.value) || 1))}
               min={1}
               required
             />
@@ -91,7 +81,7 @@ export default function GoalCalculator() {
               type="number"
               className="w-full p-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400 bg-white/80 text-sm sm:text-base"
               value={years}
-              onChange={(e) => setYears(Number(e.target.value))}
+              onChange={(e) => setYears(Math.max(1, Math.min(50, parseInt(e.target.value) || 1)))}
               min={1}
               required
             />
@@ -102,7 +92,7 @@ export default function GoalCalculator() {
               type="number"
               className="w-full p-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400 bg-white/80 text-sm sm:text-base"
               value={rate}
-              onChange={(e) => setRate(Number(e.target.value))}
+              onChange={(e) => setRate(Math.max(1, Math.min(50, parseFloat(e.target.value) || 1)))}
               min={1}
               required
             />
@@ -117,46 +107,28 @@ export default function GoalCalculator() {
       </form>
 
       <div className="flex flex-col lg:flex-row gap-6 sm:gap-8 mt-6 sm:mt-10 w-full max-w-5xl justify-center items-stretch animate-fadein-up px-3 sm:px-0">
-        {/* Summary Cards */}
         <div className="flex-1 flex flex-col gap-4 sm:gap-6 min-w-0">
-          <div 
-            className="bg-white/80 rounded-xl sm:rounded-2xl shadow-lg p-4 sm:p-6 text-center border border-purple-100 animate-pop-in min-w-0"
-            title={sip ? formatCurrency(sip, true) : "-"}
-          >
+          <div className="bg-white/80 rounded-xl sm:rounded-2xl shadow-lg p-4 sm:p-6 text-center border border-purple-100 animate-pop-in min-w-0">
             <div className="text-base sm:text-lg font-semibold text-gray-700">Monthly SIP Needed</div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-purple-700 mt-2 break-all w-full px-1">
+            <div className="text-2xl sm:text-3xl font-extrabold text-purple-700 mt-2 truncate max-w-full mx-auto">
               {sip ? formatCurrency(sip) : "-"}
             </div>
-            {sip >= 100000 && (
-              <div className="text-[10px] text-gray-500 mt-1 break-all w-full">
-                ({formatCurrency(sip, true)})
-              </div>
-            )}
             <div className="text-xs text-gray-500 mt-1">Invest this amount every month to reach your goal</div>
           </div>
-          <div 
-            className="bg-white/80 rounded-xl sm:rounded-2xl shadow-lg p-4 sm:p-6 text-center border border-blue-100 animate-pop-in delay-100 min-w-0"
-            title={lumpsum ? formatCurrency(lumpsum, true) : "-"}
-          >
+          <div className="bg-white/80 rounded-xl sm:rounded-2xl shadow-lg p-4 sm:p-6 text-center border border-blue-100 animate-pop-in delay-100 min-w-0">
             <div className="text-base sm:text-lg font-semibold text-gray-700">Lumpsum Needed</div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-blue-700 mt-2 break-all w-full px-1">
+            <div className="text-2xl sm:text-3xl font-extrabold text-blue-700 mt-2 truncate max-w-full mx-auto">
               {lumpsum ? formatCurrency(lumpsum) : "-"}
             </div>
-            {lumpsum >= 100000 && (
-              <div className="text-[10px] text-gray-500 mt-1 break-all w-full">
-                ({formatCurrency(lumpsum, true)})
-              </div>
-            )}
             <div className="text-xs text-gray-500 mt-1">Invest this amount one-time to reach your goal</div>
           </div>
         </div>
-        {/* Chart Card */}
         <div className="flex-1 bg-white/70 rounded-xl sm:rounded-2xl shadow-lg p-4 sm:p-6 border border-blue-100 flex flex-col items-center animate-pop-in delay-200 min-w-0">
           <div className="text-sm sm:text-base font-semibold text-gray-700 mb-2">SIP vs Lumpsum Growth</div>
-          <div className="w-full h-48 sm:h-56">
+          <div className="w-full h-56 sm:h-64">
             {typeof window !== "undefined" && data.length > 0 && (
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={data} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
+                <AreaChart data={data} margin={{ top: 20, right: 20, left: 20, bottom: 10 }}>
                   <defs>
                     <linearGradient id="sipColor" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="5%" stopColor="#a78bfa" stopOpacity={0.8}/>
@@ -167,9 +139,9 @@ export default function GoalCalculator() {
                       <stop offset="95%" stopColor="#38bdf8" stopOpacity={0.1}/>
                     </linearGradient>
                   </defs>
-                  <XAxis dataKey="year" tick={{ fontSize: 12 }} />
-                  <YAxis tickFormatter={formatChartYAxis} tick={{ fontSize: 12 }} />
-                  <Tooltip formatter={v => formatCurrency(v, true)}/>
+                  <XAxis dataKey="year" tick={{ fontSize: 12 }} minTickGap={40} />
+                  <YAxis tickFormatter={formatAxis} tick={{ fontSize: 12 }} domain={[0, 'auto']} />
+                  <Tooltip formatter={v => formatTooltip(v)}/>
                   <Area type="monotone" dataKey="SIP" stroke="#a78bfa" fill="url(#sipColor)" strokeWidth={3} dot={false} />
                   <Area type="monotone" dataKey="Lumpsum" stroke="#38bdf8" fill="url(#lumpColor)" strokeWidth={3} dot={false} />
                 </AreaChart>
@@ -180,7 +152,6 @@ export default function GoalCalculator() {
         </div>
       </div>
 
-      {/* FAQ / Tips Section */}
       <div className="w-full max-w-3xl mt-12 animate-fadein-up">
         <button
           className="mx-auto block px-6 py-2 bg-gradient-to-r from-purple-500 to-blue-500 text-white font-semibold rounded-xl shadow hover:scale-105 transition-transform"
@@ -203,7 +174,6 @@ export default function GoalCalculator() {
         )}
       </div>
 
-      {/* Animations */}
       <style jsx global>{`
         .animate-fadein { animation: fadein 1s cubic-bezier(.4,0,.2,1); }
         .animate-fadein-up { animation: fadein-up 1.1s cubic-bezier(.4,0,.2,1); }

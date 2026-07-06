@@ -8,8 +8,7 @@ export const sipGrowthData = (sip, years, rate) => {
     invested += sip;
     value = value * (1 + monthlyRate) + sip;
     if (m % 12 === 0 || m === months) {
-      let percentReturn = invested > 0 ? ((value - invested) / invested) * 100 : 0;
-      if (percentReturn > 100) percentReturn = 100;
+      const percentReturn = invested > 0 ? ((value - invested) / invested) * 100 : 0;
       data.push({
         year: (m / 12).toFixed(0),
         Invested: invested,

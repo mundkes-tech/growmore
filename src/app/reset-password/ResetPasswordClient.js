@@ -46,30 +46,36 @@ export default function ResetPasswordClient() {
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-900 text-white p-4">
       <form
-        className="bg-gray-800 p-12 rounded-3xl shadow-2xl w-full max-w-lg space-y-6"
+        className="bg-gray-800 p-6 sm:p-12 rounded-3xl shadow-2xl w-full max-w-lg space-y-6"
         onSubmit={handleSubmit}
       >
-        <h1 className="text-3xl font-bold text-cyan-400 text-center mb-6">
+        <h1 className="text-2xl sm:text-3xl font-bold text-cyan-400 text-center mb-6">
           Reset Password
         </h1>
 
-        <input
-          type="password"
-          placeholder="New Password"
-          value={form.password}
-          onChange={(e) => setForm({ ...form, password: e.target.value })}
-          className="w-full p-3 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-cyan-500 text-lg"
-          required
-        />
+        <div>
+          <label className="block text-sm font-semibold text-gray-300 mb-2">New Password</label>
+          <input
+            type="password"
+            placeholder="New Password"
+            value={form.password}
+            onChange={(e) => setForm({ ...form, password: e.target.value })}
+            className="w-full p-3 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-cyan-500 text-lg"
+            required
+          />
+        </div>
 
-        <input
-          type="password"
-          placeholder="Confirm Password"
-          value={form.confirmPassword}
-          onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })}
-          className="w-full p-3 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-cyan-500 text-lg"
-          required
-        />
+        <div>
+          <label className="block text-sm font-semibold text-gray-300 mb-2">Confirm Password</label>
+          <input
+            type="password"
+            placeholder="Confirm Password"
+            value={form.confirmPassword}
+            onChange={(e) => setForm({ ...form, confirmPassword: e.target.value })}
+            className="w-full p-3 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-cyan-500 text-lg"
+            required
+          />
+        </div>
 
         {error && <p className="text-red-500 text-sm">{error}</p>}
         {success && <p className="text-green-500 text-sm">{success}</p>}

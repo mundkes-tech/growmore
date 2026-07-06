@@ -2,7 +2,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { formatCurrency as formatCurrencyUtil } from "@/lib/format";
+import { formatCurrency, formatTooltip } from "@/lib/format";
 
 import {
   ResponsiveContainer,
@@ -19,11 +19,6 @@ function Badge({ children, color = "bg-emerald-50 text-emerald-700" }) {
   return (
     <span className={`inline-block px-2 py-1 rounded text-xs font-semibold ${color}`}>{children}</span>
   );
-}
-
-function formatCurrency(x, forceFull = false) {
-  if (x === null || x === undefined || Number.isNaN(x)) return "-";
-  return formatCurrencyUtil(x, forceFull);
 }
 
 
@@ -241,7 +236,7 @@ export default function MutualFundDetails() {
               <div className="w-full h-80 bg-white rounded-2xl shadow flex items-center justify-center p-4">
                 {navHistory && navHistory.length > 0 ? (
                   <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={navHistory} margin={{ left: 10, right: 30, top: 10, bottom: 10 }}>
+                    <LineChart data={navHistory} margin={{ left: 20, right: 30, top: 20, bottom: 10 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
                       <XAxis
                         dataKey="date"
@@ -251,9 +246,10 @@ export default function MutualFundDetails() {
                           return strDate.slice(0, 7);
                         }}
                         tick={{ fill: '#047857', fontSize: 12 }}
+                        minTickGap={40}
                       />
                       <YAxis tick={{ fill: '#047857', fontSize: 12 }} width={80} />
-                      <Tooltip formatter={(value) => formatCurrency(value)} />
+                      <Tooltip formatter={(value) => formatTooltip(value)} />
                       <Line type="monotone" dataKey="nav" stroke="#10b981" dot={false} strokeWidth={2} />
                     </LineChart>
                   </ResponsiveContainer>
